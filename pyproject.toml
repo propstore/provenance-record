@@ -42,7 +42,7 @@ Repository = "https://github.com/propstore/provenance-record"
 Issues = "https://github.com/propstore/provenance-record/issues"
 
 [tool.uv.sources]
-quire = { git = "https://github.com/propstore/quire", rev = "862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+quire = { git = "https://github.com/propstore/quire", rev = "619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" }
 
 [build-system]
 requires = ["hatchling"]
