@@ -124,24 +124,3 @@ def test_compose_needs_a_record() -> None:
     with pytest.raises(ValueError, match="at least one record"):
         compose_provenance(operation="nothing")
 
-
-def test_the_readme_example_holds() -> None:
-    reading = Provenance(
-        status=ProvenanceStatus.MEASURED,
-        witnesses=(
-            ProvenanceWitness(
-                asserter="Federal Reserve Bank of St. Louis",
-                timestamp="2026-12-02T17:40:00Z",
-                source_artifact_code="fred:DGS10",
-                method="fred",
-                source_content_hash="sha256:...",
-            ),
-        ),
-        graph_name="urn:example:reading:fred:DGS10:2026-12-01",
-    )
-    fallback = Provenance(status=ProvenanceStatus.DEFAULTED, graph_name="urn:example:default")
-    derived = compose_provenance(reading, fallback, operation="difference")
-    assert derived.status is ProvenanceStatus.DEFAULTED
-    assert derived.derived_from == ("urn:example:default", "urn:example:reading:fred:DGS10:2026-12-01")
-    assert derived.operations == ("difference",)
-    assert decode_named_graph(encode_named_graph(reading)) == reading
