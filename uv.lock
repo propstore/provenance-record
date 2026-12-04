@@ -308,7 +308,7 @@ dev = [
 requires-dist = [
     { name = "dulwich", specifier = ">=1.1.0" },
     { name = "msgspec", specifier = ">=0.19.0" },
-    { name = "quire", git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" },
+    { name = "quire", git = "https://github.com/propstore/quire?rev=619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" },
 ]
 
 [package.metadata.requires-dev]
@@ -414,7 +414,7 @@ wheels = [
 [[package]]
 name = "quire"
 version = "0.2.0"
-source = { git = "https://github.com/propstore/quire?rev=862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3#862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+source = { git = "https://github.com/propstore/quire?rev=619d35cac56f6e2713f8f76bee3dd3ac9f606ad8#619d35cac56f6e2713f8f76bee3dd3ac9f606ad8" }
 dependencies = [
     { name = "dulwich" },
     { name = "msgspec" },
