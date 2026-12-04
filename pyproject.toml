@@ -1,0 +1,83 @@
+[project]
+name = "provenance-record"
+version = "0.1.0"
+description = "Typed provenance records (status, witnesses, lineage, operations) with a deterministic JSON-LD named-graph form and a git-note carrier."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Christopher Toth", email = "q.alpha@gmail.com" },
+]
+keywords = [
+    "provenance",
+    "named-graph",
+    "json-ld",
+    "prov",
+    "msgspec",
+    "git-notes",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "dulwich>=1.1.0",
+    "msgspec>=0.19.0",
+    "quire",
+]
+
+[project.urls]
+Homepage = "https://github.com/propstore/provenance-record"
+Repository = "https://github.com/propstore/provenance-record"
+Issues = "https://github.com/propstore/provenance-record/issues"
+
+[tool.uv.sources]
+quire = { git = "https://github.com/propstore/quire", rev = "862f8bc16afe0d37a4c945c13f31a4cb2ac2a0b3" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/provenance_record"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/src/provenance_record",
+    "/tests",
+]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "property: property-based tests (Hypothesis)",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.0",
+    "pyright>=1.1.390",
+    "pytest>=8.0",
+]
